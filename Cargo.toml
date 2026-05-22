@@ -1,0 +1,25 @@
+[workspace]
+resolver = "2"
+members = ["crates/ratpong-core", "crates/ratpong-tui", "crates/ratpong-shortlink"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/gkweb/ratpong"
+rust-version = "1.91"
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+postcard = { version = "1", features = ["use-std"] }
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "sync", "signal", "time", "io-util"] }
+anyhow = "1"
+color-eyre = "0.6"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+clap = { version = "4", features = ["derive", "env"] }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
